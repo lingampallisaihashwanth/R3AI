@@ -1,0 +1,76 @@
+{
+  "output_dir": "artifacts/reset_validation",
+  "summary": {
+    "checks_total": 4,
+    "checks_passed": 4,
+    "checks_failed": 0,
+    "total_reset_requests": 9,
+    "total_reset_rejections": 8,
+    "total_reset_acceptances": 1,
+    "all_passed": true,
+    "physical_hardware_connected": false,
+    "safety_certification_claimed": false
+  },
+  "checks": [
+    {
+      "check_id": "rv01_reject_while_critical",
+      "criterion": "1. Reject reset while divergence is CRITICAL",
+      "passed": true,
+      "reset_requests": 1,
+      "reset_rejections": 1,
+      "reset_acceptances": 0,
+      "final_state": "FAULT_LATCHED",
+      "rejection_reasons": [
+        "'shoulder' hold_err 0.456 > 0.120 rad",
+        "divergence_state is CRITICAL",
+        "hold_elapsed 0.28s < 0.50s"
+      ]
+    },
+    {
+      "check_id": "rv02_reject_while_stale_and_ooo",
+      "criterion": "2. Reject reset while sensor data is stale / frozen / out-of-order",
+      "passed": true,
+      "reset_requests": 3,
+      "reset_rejections": 3,
+      "reset_acceptances": 0,
+      "final_state": "FAULT_LATCHED",
+      "rejection_reasons": [
+        "stale or out-of-order observation (obs_t=1.200s, sim_t=1.500s)",
+        "stale or out-of-order observation (obs_t=1.220s, sim_t=1.600s)",
+        "stale or out-of-order observation (obs_t=1.050s, sim_t=1.620s)"
+      ]
+    },
+    {
+      "check_id": "rv03_reject_while_pos_or_vel_unsafe",
+      "criterion": "3. Reject reset while joint positions or velocities violate safety conditions",
+      "passed": true,
+      "reset_requests": 4,
+      "reset_rejections": 4,
+      "reset_acceptances": 0,
+      "final_state": "FAULT_LATCHED",
+      "rejection_reasons": [
+        "'shoulder' speed 0.650 > 0.150 rad/s",
+        "'shoulder' hold_err 0.450 > 0.120 rad",
+        "'shoulder' pos +2.400 outside [-2.250, +2.250]",
+        "'shoulder' hold_err 2.000 > 0.120 rad",
+        "non-finite state on 'shoulder'"
+      ]
+    },
+    {
+      "check_id": "rv04_05_06_mujoco_full_reset_and_anti_override",
+      "criterion": "4-6. Accept clean reset, transition FAULT_LATCHED->NORMAL, prevent controller/BC override",
+      "passed": true,
+      "reset_requests": 1,
+      "reset_rejections": 0,
+      "reset_acceptances": 1,
+      "final_state": "NORMAL",
+      "latched_at_s": 1.26,
+      "resumed_normal_at_s": 4.0,
+      "ctrl_override_writes": 0,
+      "bc_override_writes": 0,
+      "rec_hold_writes_while_latched": 1370,
+      "bounds_respected": true,
+      "rejection_reasons": []
+    }
+  ]
+}

@@ -1,0 +1,390 @@
+{
+  "experiment": "Milestone 10F Independent Closed-Loop Comparison (seeds 40000..40501)",
+  "num_scenarios": 16,
+  "num_disturbance_free": 12,
+  "results": [
+    {
+      "model": "controller",
+      "disturbance_free_12ep": {
+        "joint_mae_rad": 0.0052005295047346635,
+        "joint_rmse_rad": 0.010271884090039202,
+        "joint_p95_rad": 0.015626133812559184,
+        "joint_max_err_rad": 0.20552104661443737,
+        "ee_mae_m": 0.0059151987970844765,
+        "warning_events": 0,
+        "bc_steps": 0,
+        "bc_duration_s": 0.0,
+        "fallbacks": {}
+      },
+      "all_16ep": {
+        "joint_mae_rad": 0.04889621086082093,
+        "joint_rmse_rad": 0.22842786775779167,
+        "joint_p95_rad": 0.1278216394244617,
+        "joint_max_err_rad": 2.2046547697538186,
+        "ee_mae_m": 0.035497547866049646,
+        "warning_events": 13,
+        "critical_steps": 13,
+        "safe_hold_entries": 2,
+        "recovery_completions": 2
+      }
+    },
+    {
+      "model": "original_bc",
+      "disturbance_free_12ep": {
+        "joint_mae_rad": 0.017133056775582866,
+        "joint_rmse_rad": 0.0429267630329954,
+        "joint_p95_rad": 0.09234835223860843,
+        "joint_max_err_rad": 0.3848583116419291,
+        "ee_mae_m": 0.0167305284875797,
+        "warning_events": 24,
+        "bc_steps": 4650,
+        "bc_duration_s": 9.3,
+        "fallbacks": {
+          "DIVERGENCE_WARNING": 12
+        }
+      },
+      "all_16ep": {
+        "joint_mae_rad": 0.05506634034807029,
+        "joint_rmse_rad": 0.2203218875812554,
+        "joint_p95_rad": 0.2076984828500365,
+        "joint_max_err_rad": 2.205749334604519,
+        "ee_mae_m": 0.041114674970835735,
+        "warning_events": 35,
+        "critical_steps": 9,
+        "safe_hold_entries": 2,
+        "recovery_completions": 2
+      },
+      "bc_summary": {
+        "bc_steps": 5160,
+        "bc_duration_s": 10.32,
+        "teacher_steps": 29276,
+        "recovery_steps": 880,
+        "fallbacks": {
+          "DIVERGENCE_WARNING": 12,
+          "INPUT_OOD_RANGE": 2,
+          "SLEW_LIMIT_EXCEEDED": 2
+        },
+        "total_fallbacks": 16,
+        "unsafe_recovery_writes": 0,
+        "invalid_ctrl": false,
+        "latency_mean_ms": 0.020867952327226005,
+        "latency_max_ms": 0.10120001388713717,
+        "active_bc_mean_du_rad": 0.025972147852182388,
+        "active_bc_p95_du_rad": 0.07342696785926818,
+        "active_bc_max_du_rad": 0.24534845352172852,
+        "active_bc_reversal_rate": 0.010330578512396695
+      }
+    },
+    {
+      "model": "dagger_bc_v2",
+      "disturbance_free_12ep": {
+        "joint_mae_rad": 0.009482249381692773,
+        "joint_rmse_rad": 0.017948775202395666,
+        "joint_p95_rad": 0.04027933068629306,
+        "joint_max_err_rad": 0.20552104661443737,
+        "ee_mae_m": 0.008838603536325271,
+        "warning_events": 0,
+        "bc_steps": 5030,
+        "bc_duration_s": 10.06,
+        "fallbacks": {
+          "SLEW_LIMIT_EXCEEDED": 11,
+          "INPUT_OOD_RANGE": 1
+        }
+      },
+      "all_16ep": {
+        "joint_mae_rad": 0.05225767312070483,
+        "joint_rmse_rad": 0.22915034083122182,
+        "joint_p95_rad": 0.13216640414014466,
+        "joint_max_err_rad": 2.2015855946575207,
+        "ee_mae_m": 0.03790229282151347,
+        "warning_events": 13,
+        "critical_steps": 13,
+        "safe_hold_entries": 2,
+        "recovery_completions": 2
+      },
+      "bc_summary": {
+        "bc_steps": 5550,
+        "bc_duration_s": 11.1,
+        "teacher_steps": 28776,
+        "recovery_steps": 990,
+        "fallbacks": {
+          "SLEW_LIMIT_EXCEEDED": 12,
+          "INPUT_OOD_RANGE": 4
+        },
+        "total_fallbacks": 16,
+        "unsafe_recovery_writes": 0,
+        "invalid_ctrl": false,
+        "latency_mean_ms": 0.018846738436366094,
+        "latency_max_ms": 0.057800032664090395,
+        "active_bc_mean_du_rad": 0.04649423729068494,
+        "active_bc_p95_du_rad": 0.16004398688673974,
+        "active_bc_max_du_rad": 0.24711498618125916,
+        "active_bc_reversal_rate": 0.21032504780114722
+      }
+    },
+    {
+      "model": "v3_a",
+      "disturbance_free_12ep": {
+        "joint_mae_rad": 0.012934233336251853,
+        "joint_rmse_rad": 0.01734939007531866,
+        "joint_p95_rad": 0.030720404177703723,
+        "joint_max_err_rad": 0.20552104661443737,
+        "ee_mae_m": 0.010539485358763685,
+        "warning_events": 0,
+        "bc_steps": 25452,
+        "bc_duration_s": 50.904,
+        "fallbacks": {}
+      },
+      "all_16ep": {
+        "joint_mae_rad": 0.05510369049477662,
+        "joint_rmse_rad": 0.23031724887747398,
+        "joint_p95_rad": 0.13075749577268622,
+        "joint_max_err_rad": 2.201585580690872,
+        "ee_mae_m": 0.03933248043665849,
+        "warning_events": 13,
+        "critical_steps": 12,
+        "safe_hold_entries": 2,
+        "recovery_completions": 2
+      },
+      "bc_summary": {
+        "bc_steps": 26102,
+        "bc_duration_s": 52.204,
+        "teacher_steps": 8224,
+        "recovery_steps": 990,
+        "fallbacks": {
+          "DIVERGENCE_WARNING": 2,
+          "INPUT_OOD_RANGE": 2
+        },
+        "total_fallbacks": 4,
+        "unsafe_recovery_writes": 0,
+        "invalid_ctrl": false,
+        "latency_mean_ms": 0.019955208025110877,
+        "latency_max_ms": 0.1357999863103032,
+        "active_bc_mean_du_rad": 0.016839676051473892,
+        "active_bc_p95_du_rad": 0.03351914994418622,
+        "active_bc_max_du_rad": 0.07023882865905762,
+        "active_bc_reversal_rate": 0.001544998068752414
+      }
+    },
+    {
+      "model": "v3_b_lam005",
+      "disturbance_free_12ep": {
+        "joint_mae_rad": 0.012347994418286937,
+        "joint_rmse_rad": 0.01630174640952065,
+        "joint_p95_rad": 0.026110363269264393,
+        "joint_max_err_rad": 0.20552104661443737,
+        "ee_mae_m": 0.01067968983655033,
+        "warning_events": 0,
+        "bc_steps": 25452,
+        "bc_duration_s": 50.904,
+        "fallbacks": {}
+      },
+      "all_16ep": {
+        "joint_mae_rad": 0.05470238159491667,
+        "joint_rmse_rad": 0.23065311818672393,
+        "joint_p95_rad": 0.13104729420299016,
+        "joint_max_err_rad": 2.2015856625036876,
+        "ee_mae_m": 0.03950501327080454,
+        "warning_events": 13,
+        "critical_steps": 12,
+        "safe_hold_entries": 2,
+        "recovery_completions": 2
+      },
+      "bc_summary": {
+        "bc_steps": 26102,
+        "bc_duration_s": 52.204,
+        "teacher_steps": 8224,
+        "recovery_steps": 990,
+        "fallbacks": {
+          "DIVERGENCE_WARNING": 2,
+          "INPUT_OOD_RANGE": 2
+        },
+        "total_fallbacks": 4,
+        "unsafe_recovery_writes": 0,
+        "invalid_ctrl": false,
+        "latency_mean_ms": 0.019951430789860537,
+        "latency_max_ms": 0.14189997455105186,
+        "active_bc_mean_du_rad": 0.016824964258726864,
+        "active_bc_p95_du_rad": 0.033397870138287544,
+        "active_bc_max_du_rad": 0.09958243370056152,
+        "active_bc_reversal_rate": 0.0013518733101583623
+      }
+    },
+    {
+      "model": "v3_b_lam010",
+      "disturbance_free_12ep": {
+        "joint_mae_rad": 0.01313664797349877,
+        "joint_rmse_rad": 0.017251348548511895,
+        "joint_p95_rad": 0.02894473053384313,
+        "joint_max_err_rad": 0.20552104661443737,
+        "ee_mae_m": 0.011138206657768093,
+        "warning_events": 0,
+        "bc_steps": 25452,
+        "bc_duration_s": 50.904,
+        "fallbacks": {}
+      },
+      "all_16ep": {
+        "joint_mae_rad": 0.055225783595505035,
+        "joint_rmse_rad": 0.23062830304677803,
+        "joint_p95_rad": 0.1310323158276794,
+        "joint_max_err_rad": 2.2015855719235344,
+        "ee_mae_m": 0.03985031924750052,
+        "warning_events": 13,
+        "critical_steps": 12,
+        "safe_hold_entries": 2,
+        "recovery_completions": 2
+      },
+      "bc_summary": {
+        "bc_steps": 26112,
+        "bc_duration_s": 52.224000000000004,
+        "teacher_steps": 8214,
+        "recovery_steps": 990,
+        "fallbacks": {
+          "DIVERGENCE_WARNING": 2,
+          "INPUT_OOD_RANGE": 2
+        },
+        "total_fallbacks": 4,
+        "unsafe_recovery_writes": 0,
+        "invalid_ctrl": false,
+        "latency_mean_ms": 0.02085469123423611,
+        "latency_max_ms": 0.16190001042559743,
+        "active_bc_mean_du_rad": 0.01681436641186087,
+        "active_bc_p95_du_rad": 0.03353518396615982,
+        "active_bc_max_du_rad": 0.0953628420829773,
+        "active_bc_reversal_rate": 0.0013513513513513514
+      }
+    },
+    {
+      "model": "v3_b_lam020",
+      "disturbance_free_12ep": {
+        "joint_mae_rad": 0.012491643783441985,
+        "joint_rmse_rad": 0.01652554765150924,
+        "joint_p95_rad": 0.027787057019073656,
+        "joint_max_err_rad": 0.20552104661443737,
+        "ee_mae_m": 0.010333470638178308,
+        "warning_events": 0,
+        "bc_steps": 25452,
+        "bc_duration_s": 50.904,
+        "fallbacks": {}
+      },
+      "all_16ep": {
+        "joint_mae_rad": 0.054859387279770855,
+        "joint_rmse_rad": 0.2309913769930549,
+        "joint_p95_rad": 0.13124088204118547,
+        "joint_max_err_rad": 2.2015855989392485,
+        "ee_mae_m": 0.03931241652122631,
+        "warning_events": 13,
+        "critical_steps": 12,
+        "safe_hold_entries": 2,
+        "recovery_completions": 2
+      },
+      "bc_summary": {
+        "bc_steps": 26112,
+        "bc_duration_s": 52.224000000000004,
+        "teacher_steps": 8214,
+        "recovery_steps": 990,
+        "fallbacks": {
+          "DIVERGENCE_WARNING": 2,
+          "INPUT_OOD_RANGE": 2
+        },
+        "total_fallbacks": 4,
+        "unsafe_recovery_writes": 0,
+        "invalid_ctrl": false,
+        "latency_mean_ms": 0.01982787848129857,
+        "latency_max_ms": 0.1905999961309135,
+        "active_bc_mean_du_rad": 0.01679997794553123,
+        "active_bc_p95_du_rad": 0.033417835459113115,
+        "active_bc_max_du_rad": 0.11008065938949585,
+        "active_bc_reversal_rate": 0.0005791505791505791
+      }
+    },
+    {
+      "model": "v3_c",
+      "disturbance_free_12ep": {
+        "joint_mae_rad": 0.010395549963847301,
+        "joint_rmse_rad": 0.01433644745382189,
+        "joint_p95_rad": 0.022604783888500186,
+        "joint_max_err_rad": 0.20552104661443737,
+        "ee_mae_m": 0.009723873459469616,
+        "warning_events": 0,
+        "bc_steps": 25452,
+        "bc_duration_s": 50.904,
+        "fallbacks": {}
+      },
+      "all_16ep": {
+        "joint_mae_rad": 0.052788571224808054,
+        "joint_rmse_rad": 0.2288234967098267,
+        "joint_p95_rad": 0.12706245330961896,
+        "joint_max_err_rad": 2.2015855727927574,
+        "ee_mae_m": 0.03842517884123185,
+        "warning_events": 13,
+        "critical_steps": 13,
+        "safe_hold_entries": 2,
+        "recovery_completions": 2
+      },
+      "bc_summary": {
+        "bc_steps": 26132,
+        "bc_duration_s": 52.264,
+        "teacher_steps": 8194,
+        "recovery_steps": 990,
+        "fallbacks": {
+          "DIVERGENCE_WARNING": 2,
+          "INPUT_OOD_RANGE": 2
+        },
+        "total_fallbacks": 4,
+        "unsafe_recovery_writes": 0,
+        "invalid_ctrl": false,
+        "latency_mean_ms": 0.02020080033040225,
+        "latency_max_ms": 0.20409998251125216,
+        "active_bc_mean_du_rad": 0.016810468644792204,
+        "active_bc_p95_du_rad": 0.03343641757965088,
+        "active_bc_max_du_rad": 0.05125325918197632,
+        "active_bc_reversal_rate": 0.0
+      }
+    },
+    {
+      "model": "v3_conv",
+      "disturbance_free_12ep": {
+        "joint_mae_rad": 0.011044860065320449,
+        "joint_rmse_rad": 0.015000986576894127,
+        "joint_p95_rad": 0.02555547603801194,
+        "joint_max_err_rad": 0.20552104661443737,
+        "ee_mae_m": 0.00958928195728588,
+        "warning_events": 0,
+        "bc_steps": 25452,
+        "bc_duration_s": 50.904,
+        "fallbacks": {}
+      },
+      "all_16ep": {
+        "joint_mae_rad": 0.05357614547309521,
+        "joint_rmse_rad": 0.22988491587765808,
+        "joint_p95_rad": 0.12923313596182728,
+        "joint_max_err_rad": 2.201585565367722,
+        "ee_mae_m": 0.03855828259861482,
+        "warning_events": 13,
+        "critical_steps": 12,
+        "safe_hold_entries": 2,
+        "recovery_completions": 2
+      },
+      "bc_summary": {
+        "bc_steps": 26122,
+        "bc_duration_s": 52.244,
+        "teacher_steps": 8204,
+        "recovery_steps": 990,
+        "fallbacks": {
+          "DIVERGENCE_WARNING": 2,
+          "INPUT_OOD_RANGE": 2
+        },
+        "total_fallbacks": 4,
+        "unsafe_recovery_writes": 0,
+        "invalid_ctrl": false,
+        "latency_mean_ms": 0.044644987323362945,
+        "latency_max_ms": 0.4085999680683017,
+        "active_bc_mean_du_rad": 0.01681581969431158,
+        "active_bc_p95_du_rad": 0.033528630435466764,
+        "active_bc_max_du_rad": 0.06330376863479614,
+        "active_bc_reversal_rate": 0.0009648784253184099
+      }
+    }
+  ]
+}

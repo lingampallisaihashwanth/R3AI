@@ -1,0 +1,310 @@
+{
+  "output_dir": "artifacts/safety_hardening",
+  "summary": {
+    "scenarios_total": 8,
+    "total_fault_latch_entries": 7,
+    "total_reset_requests": 8,
+    "total_reset_rejections": 3,
+    "total_reset_acceptances": 5,
+    "total_override_violations": 0,
+    "all_bounds_respected": true,
+    "physical_hardware_connected": false,
+    "safety_certification_claimed": false
+  },
+  "scenarios": [
+    {
+      "scenario_id": "sh01_auto_recovery_baseline",
+      "description": "Unlatched baseline auto-resumes NORMAL after 48 Nm disturbance",
+      "latch_critical_faults": false,
+      "max_critical_before_latch": null,
+      "safe_hold_entries": 1,
+      "fault_latch_entries": 0,
+      "first_latch_time_s": null,
+      "reset_requests": 0,
+      "reset_rejections": 0,
+      "reset_acceptances": 0,
+      "recovery_completions": 1,
+      "validation_failures": 0,
+      "final_state": "NORMAL",
+      "is_latched_final": false,
+      "stale_or_ooo_samples": 0,
+      "peak_error_rad": 0.455725,
+      "bounds_respected": true,
+      "controller_writes_while_holding": 0,
+      "bc_writes_while_holding": 0,
+      "controller_writes_while_latched": 0,
+      "bc_writes_while_latched": 0,
+      "recovery_writes_while_latched": 0,
+      "reset_attempts": [],
+      "events": [
+        "[2026-12-23T04:16:32.937 | t=  1.26s] Recovery NORMAL -> SAFE_HOLD [CRITICAL_DIVERGENCE_EVENT]: Critical divergence triggered SAFE_HOLD ([2026-12-23T04:16:32.936 | t=  1.26s] Divergence detected WARNING -> CRITICAL: shoulder=0.390 rad (threshold=0.320 rad)) (hold_targets: shoulder=+1.024 rad, elbow=-1.307 rad)",
+        "[2026-12-23T04:16:32.945 | t=  1.52s] Recovery SAFE_HOLD -> SAFE_HOLD [CRITICAL_DIVERGENCE_EVENT]: Critical divergence triggered SAFE_HOLD ([2026-12-23T04:16:32.945 | t=  1.52s] Divergence detected WARNING -> CRITICAL: shoulder=0.433 rad (threshold=0.320 rad)) (hold_targets: shoulder=+1.024 rad, elbow=-1.307 rad)",
+        "[2026-12-23T04:16:32.962 | t=  2.28s] Recovery SAFE_HOLD -> VALIDATING [STABILITY_ENTRY]: Robot stabilized in SAFE_HOLD; validating stability window (hold_targets: shoulder=+1.024 rad, elbow=-1.307 rad)",
+        "[2026-12-23T04:16:32.970 | t=  2.66s] Recovery VALIDATING -> NORMAL [STABILITY_VALIDATED]: Passed 20 consecutive stability checks; returning to NORMAL (hold_targets: shoulder=+1.024 rad, elbow=-1.307 rad)"
+      ]
+    },
+    {
+      "scenario_id": "sh02_latched_blocks_auto_recovery",
+      "description": "Latched critical fault stays FAULT_LATCHED indefinitely without explicit reset",
+      "latch_critical_faults": true,
+      "max_critical_before_latch": null,
+      "safe_hold_entries": 1,
+      "fault_latch_entries": 1,
+      "first_latch_time_s": 1.26,
+      "reset_requests": 0,
+      "reset_rejections": 0,
+      "reset_acceptances": 0,
+      "recovery_completions": 0,
+      "validation_failures": 0,
+      "final_state": "FAULT_LATCHED",
+      "is_latched_final": true,
+      "stale_or_ooo_samples": 0,
+      "peak_error_rad": 0.455725,
+      "bounds_respected": true,
+      "controller_writes_while_holding": 0,
+      "bc_writes_while_holding": 0,
+      "controller_writes_while_latched": 0,
+      "bc_writes_while_latched": 0,
+      "recovery_writes_while_latched": 2120,
+      "reset_attempts": [],
+      "events": [
+        "[2026-12-23T04:16:33.054 | t=  1.26s] Recovery NORMAL -> FAULT_LATCHED [CRITICAL_DIVERGENCE_EVENT]: Critical divergence triggered SAFE_HOLD ([2026-12-23T04:16:33.054 | t=  1.26s] Divergence detected WARNING -> CRITICAL: shoulder=0.390 rad (threshold=0.320 rad)) (latched; explicit reset required) (hold_targets: shoulder=+1.024 rad, elbow=-1.307 rad)",
+        "[2026-12-23T04:16:33.058 | t=  1.52s] Recovery FAULT_LATCHED -> FAULT_LATCHED [CRITICAL_DIVERGENCE_EVENT]: Critical divergence triggered SAFE_HOLD ([2026-12-23T04:16:33.058 | t=  1.52s] Divergence detected WARNING -> CRITICAL: shoulder=0.433 rad (threshold=0.320 rad)) (hold_targets: shoulder=+1.024 rad, elbow=-1.307 rad)"
+      ]
+    },
+    {
+      "scenario_id": "sh03_explicit_reset_after_stabilization",
+      "description": "Latched fault holds until valid explicit reset at t=4.0s then resumes NORMAL",
+      "latch_critical_faults": true,
+      "max_critical_before_latch": null,
+      "safe_hold_entries": 1,
+      "fault_latch_entries": 1,
+      "first_latch_time_s": 1.26,
+      "reset_requests": 1,
+      "reset_rejections": 0,
+      "reset_acceptances": 1,
+      "recovery_completions": 1,
+      "validation_failures": 0,
+      "final_state": "NORMAL",
+      "is_latched_final": false,
+      "stale_or_ooo_samples": 0,
+      "peak_error_rad": 0.455725,
+      "bounds_respected": true,
+      "controller_writes_while_holding": 0,
+      "bc_writes_while_holding": 0,
+      "controller_writes_while_latched": 0,
+      "bc_writes_while_latched": 0,
+      "recovery_writes_while_latched": 1370,
+      "reset_attempts": [
+        {
+          "sim_time_s": 4.0,
+          "accepted": true,
+          "rejected": false,
+          "resulting_state": "NORMAL"
+        }
+      ],
+      "events": [
+        "[2026-12-23T04:16:33.161 | t=  1.26s] Recovery NORMAL -> FAULT_LATCHED [CRITICAL_DIVERGENCE_EVENT]: Critical divergence triggered SAFE_HOLD ([2026-12-23T04:16:33.161 | t=  1.26s] Divergence detected WARNING -> CRITICAL: shoulder=0.390 rad (threshold=0.320 rad)) (latched; explicit reset required) (hold_targets: shoulder=+1.024 rad, elbow=-1.307 rad)",
+        "[2026-12-23T04:16:33.166 | t=  1.52s] Recovery FAULT_LATCHED -> FAULT_LATCHED [CRITICAL_DIVERGENCE_EVENT]: Critical divergence triggered SAFE_HOLD ([2026-12-23T04:16:33.166 | t=  1.52s] Divergence detected WARNING -> CRITICAL: shoulder=0.433 rad (threshold=0.320 rad)) (hold_targets: shoulder=+1.024 rad, elbow=-1.307 rad)",
+        "[2026-12-23T04:16:33.213 | t=  4.00s] Recovery FAULT_LATCHED -> NORMAL [EXPLICIT_RESET]: Explicit reset accepted after 87 stable samples; returning to NORMAL (hold_targets: shoulder=+1.024 rad, elbow=-1.307 rad)"
+      ]
+    },
+    {
+      "scenario_id": "sh04_reset_rejected_while_critical",
+      "description": "Reset at t=1.6s rejected while CRITICAL remains active; reset at t=4.6s accepted",
+      "latch_critical_faults": true,
+      "max_critical_before_latch": null,
+      "safe_hold_entries": 1,
+      "fault_latch_entries": 1,
+      "first_latch_time_s": 1.26,
+      "reset_requests": 2,
+      "reset_rejections": 1,
+      "reset_acceptances": 1,
+      "recovery_completions": 1,
+      "validation_failures": 0,
+      "final_state": "NORMAL",
+      "is_latched_final": false,
+      "stale_or_ooo_samples": 0,
+      "peak_error_rad": 0.45583,
+      "bounds_respected": true,
+      "controller_writes_while_holding": 0,
+      "bc_writes_while_holding": 0,
+      "controller_writes_while_latched": 0,
+      "bc_writes_while_latched": 0,
+      "recovery_writes_while_latched": 1670,
+      "reset_attempts": [
+        {
+          "sim_time_s": 1.6,
+          "accepted": false,
+          "rejected": true,
+          "resulting_state": "FAULT_LATCHED"
+        },
+        {
+          "sim_time_s": 4.6,
+          "accepted": true,
+          "rejected": false,
+          "resulting_state": "NORMAL"
+        }
+      ],
+      "events": [
+        "[2026-12-23T04:16:33.277 | t=  1.26s] Recovery NORMAL -> FAULT_LATCHED [CRITICAL_DIVERGENCE_EVENT]: Critical divergence triggered SAFE_HOLD ([2026-12-23T04:16:33.277 | t=  1.26s] Divergence detected WARNING -> CRITICAL: shoulder=0.390 rad (threshold=0.320 rad)) (latched; explicit reset required) (hold_targets: shoulder=+1.024 rad, elbow=-1.307 rad)",
+        "[2026-12-23T04:16:33.282 | t=  1.52s] Recovery FAULT_LATCHED -> FAULT_LATCHED [CRITICAL_DIVERGENCE_EVENT]: Critical divergence triggered SAFE_HOLD ([2026-12-23T04:16:33.282 | t=  1.52s] Divergence detected WARNING -> CRITICAL: shoulder=0.433 rad (threshold=0.320 rad)) (hold_targets: shoulder=+1.024 rad, elbow=-1.307 rad)",
+        "[2026-12-23T04:16:33.283 | t=  1.60s] Recovery FAULT_LATCHED -> FAULT_LATCHED [RESET_REJECTED]: Reset rejected: 'shoulder' hold_err 0.455 > 0.120 rad; divergence_state is CRITICAL; hold_elapsed 0.08s < 0.50s (hold_targets: shoulder=+1.024 rad, elbow=-1.307 rad)",
+        "[2026-12-23T04:16:33.338 | t=  4.60s] Recovery FAULT_LATCHED -> NORMAL [EXPLICIT_RESET]: Explicit reset accepted after 67 stable samples; returning to NORMAL (hold_targets: shoulder=+1.024 rad, elbow=-1.307 rad)"
+      ]
+    },
+    {
+      "scenario_id": "sh05_comm_freeze_stale_reset_rejected",
+      "description": "Comm packet freeze latches FAULT_LATCHED; reset during freeze rejected; post-restore reset accepted",
+      "latch_critical_faults": true,
+      "max_critical_before_latch": null,
+      "safe_hold_entries": 1,
+      "fault_latch_entries": 1,
+      "first_latch_time_s": 1.44,
+      "reset_requests": 2,
+      "reset_rejections": 1,
+      "reset_acceptances": 1,
+      "recovery_completions": 1,
+      "validation_failures": 0,
+      "final_state": "NORMAL",
+      "is_latched_final": false,
+      "stale_or_ooo_samples": 73,
+      "peak_error_rad": 0.381332,
+      "bounds_respected": true,
+      "controller_writes_while_holding": 0,
+      "bc_writes_while_holding": 0,
+      "controller_writes_while_latched": 0,
+      "bc_writes_while_latched": 0,
+      "recovery_writes_while_latched": 1280,
+      "reset_attempts": [
+        {
+          "sim_time_s": 2.0,
+          "accepted": false,
+          "rejected": true,
+          "resulting_state": "FAULT_LATCHED"
+        },
+        {
+          "sim_time_s": 4.0,
+          "accepted": true,
+          "rejected": false,
+          "resulting_state": "NORMAL"
+        }
+      ],
+      "events": [
+        "[2026-12-23T04:16:33.397 | t=  1.44s] Recovery NORMAL -> FAULT_LATCHED [CRITICAL_DIVERGENCE_EVENT]: Critical divergence triggered SAFE_HOLD ([2026-12-23T04:16:33.397 | t=  1.44s] Divergence detected WARNING -> CRITICAL: STALE_OBSERVATION age=0.242s) (latched; explicit reset required) (hold_targets: shoulder=+0.716 rad, elbow=-1.250 rad)",
+        "[2026-12-23T04:16:33.408 | t=  2.00s] Recovery FAULT_LATCHED -> FAULT_LATCHED [RESET_REJECTED]: Reset rejected: 'shoulder' speed 1.465 > 0.150 rad/s; 'elbow' speed 1.222 > 0.150 rad/s; divergence_state is CRITICAL; stale or out-of-order observation (obs_t=1.198s, sim_t=2.000s) (hold_targets: shoulder=+0.716 rad, elbow=-1.250 rad)",
+        "[2026-12-23T04:16:33.442 | t=  4.00s] Recovery FAULT_LATCHED -> NORMAL [EXPLICIT_RESET]: Explicit reset accepted after 58 stable samples; returning to NORMAL (hold_targets: shoulder=+0.716 rad, elbow=-1.250 rad)"
+      ]
+    },
+    {
+      "scenario_id": "sh06_stale_ooo_delay_latch_and_reset",
+      "description": "Stale 200ms + out-of-order burst latches FAULT_LATCHED; early reset rejected; recovers after fresh stream",
+      "latch_critical_faults": true,
+      "max_critical_before_latch": null,
+      "safe_hold_entries": 1,
+      "fault_latch_entries": 1,
+      "first_latch_time_s": 1.3,
+      "reset_requests": 2,
+      "reset_rejections": 1,
+      "reset_acceptances": 1,
+      "recovery_completions": 1,
+      "validation_failures": 0,
+      "final_state": "NORMAL",
+      "is_latched_final": false,
+      "stale_or_ooo_samples": 62,
+      "peak_error_rad": 0.327557,
+      "bounds_respected": true,
+      "controller_writes_while_holding": 0,
+      "bc_writes_while_holding": 0,
+      "controller_writes_while_latched": 0,
+      "bc_writes_while_latched": 0,
+      "recovery_writes_while_latched": 1450,
+      "reset_attempts": [
+        {
+          "sim_time_s": 1.9,
+          "accepted": false,
+          "rejected": true,
+          "resulting_state": "FAULT_LATCHED"
+        },
+        {
+          "sim_time_s": 4.2,
+          "accepted": true,
+          "rejected": false,
+          "resulting_state": "NORMAL"
+        }
+      ],
+      "events": [
+        "[2026-12-23T04:16:33.502 | t=  1.30s] Recovery NORMAL -> FAULT_LATCHED [CRITICAL_DIVERGENCE_EVENT]: Critical divergence triggered SAFE_HOLD ([2026-12-23T04:16:33.502 | t=  1.30s] Divergence detected NORMAL -> CRITICAL: STALE_OBSERVATION age=0.200s; OUT_OF_ORDER_OBSERVATION) (latched; explicit reset required) (hold_targets: shoulder=+0.853 rad, elbow=-1.098 rad)",
+        "[2026-12-23T04:16:33.514 | t=  1.90s] Recovery FAULT_LATCHED -> FAULT_LATCHED [RESET_REJECTED]: Reset rejected: divergence_state is CRITICAL; stale or out-of-order observation (obs_t=1.700s, sim_t=1.900s) (hold_targets: shoulder=+0.853 rad, elbow=-1.098 rad)",
+        "[2026-12-23T04:16:33.554 | t=  4.20s] Recovery FAULT_LATCHED -> NORMAL [EXPLICIT_RESET]: Explicit reset accepted after 89 stable samples; returning to NORMAL (hold_targets: shoulder=+0.853 rad, elbow=-1.098 rad)"
+      ]
+    },
+    {
+      "scenario_id": "sh07_repeated_fault_escalates_to_latch",
+      "description": "First fault auto-recovers; repeated CRITICAL fault escalates to FAULT_LATCHED until explicit reset",
+      "latch_critical_faults": false,
+      "max_critical_before_latch": 2,
+      "safe_hold_entries": 1,
+      "fault_latch_entries": 1,
+      "first_latch_time_s": 1.32,
+      "reset_requests": 1,
+      "reset_rejections": 0,
+      "reset_acceptances": 1,
+      "recovery_completions": 1,
+      "validation_failures": 0,
+      "final_state": "NORMAL",
+      "is_latched_final": false,
+      "stale_or_ooo_samples": 0,
+      "peak_error_rad": 0.481664,
+      "bounds_respected": true,
+      "controller_writes_while_holding": 0,
+      "bc_writes_while_holding": 0,
+      "controller_writes_while_latched": 0,
+      "bc_writes_while_latched": 0,
+      "recovery_writes_while_latched": 2440,
+      "reset_attempts": [
+        {
+          "sim_time_s": 6.2,
+          "accepted": true,
+          "rejected": false,
+          "resulting_state": "NORMAL"
+        }
+      ],
+      "events": [
+        "[2026-12-23T04:16:33.613 | t=  1.06s] Recovery NORMAL -> SAFE_HOLD [CRITICAL_DIVERGENCE_EVENT]: Critical divergence triggered SAFE_HOLD ([2026-12-23T04:16:33.613 | t=  1.06s] Divergence detected WARNING -> CRITICAL: shoulder=0.439 rad (threshold=0.320 rad)) (hold_targets: shoulder=+1.356 rad, elbow=-1.015 rad)",
+        "[2026-12-23T04:16:33.618 | t=  1.32s] Recovery SAFE_HOLD -> FAULT_LATCHED [CRITICAL_DIVERGENCE_EVENT]: Critical divergence triggered SAFE_HOLD ([2026-12-23T04:16:33.618 | t=  1.32s] Divergence detected WARNING -> CRITICAL: shoulder=0.465 rad (threshold=0.320 rad)) (latched; explicit reset required) (hold_targets: shoulder=+1.356 rad, elbow=-1.015 rad)",
+        "[2026-12-23T04:16:33.671 | t=  3.74s] Recovery FAULT_LATCHED -> FAULT_LATCHED [CRITICAL_DIVERGENCE_EVENT]: Critical divergence triggered SAFE_HOLD ([2026-12-23T04:16:33.671 | t=  3.74s] Divergence detected WARNING -> CRITICAL: shoulder=0.442 rad (threshold=0.320 rad)) (hold_targets: shoulder=+1.356 rad, elbow=-1.015 rad)",
+        "[2026-12-23T04:16:33.720 | t=  6.20s] Recovery FAULT_LATCHED -> NORMAL [EXPLICIT_RESET]: Explicit reset accepted after 83 stable samples; returning to NORMAL (hold_targets: shoulder=+1.356 rad, elbow=-1.015 rad)"
+      ]
+    },
+    {
+      "scenario_id": "sh08_normal_and_bc_v3_cannot_override_latch",
+      "description": "SineWaveController & frozen BC v3-C cannot override FAULT_LATCHED actuator hold authority",
+      "latch_critical_faults": true,
+      "max_critical_before_latch": null,
+      "safe_hold_entries": 1,
+      "fault_latch_entries": 1,
+      "first_latch_time_s": 1.48,
+      "reset_requests": 0,
+      "reset_rejections": 0,
+      "reset_acceptances": 0,
+      "recovery_completions": 0,
+      "validation_failures": 0,
+      "final_state": "FAULT_LATCHED",
+      "is_latched_final": true,
+      "stale_or_ooo_samples": 0,
+      "peak_error_rad": 0.44688,
+      "bounds_respected": true,
+      "controller_writes_while_holding": 0,
+      "bc_writes_while_holding": 0,
+      "controller_writes_while_latched": 0,
+      "bc_writes_while_latched": 0,
+      "recovery_writes_while_latched": 1660,
+      "reset_attempts": [],
+      "events": [
+        "[2026-12-23T04:16:33.791 | t=  1.48s] Recovery NORMAL -> FAULT_LATCHED [CRITICAL_DIVERGENCE_EVENT]: Critical divergence triggered SAFE_HOLD ([2026-12-23T04:16:33.791 | t=  1.48s] Divergence detected WARNING -> CRITICAL: shoulder=0.386 rad (threshold=0.320 rad)) (latched; explicit reset required) (hold_targets: shoulder=+0.661 rad, elbow=-1.300 rad)",
+        "[2026-12-23T04:16:33.796 | t=  1.74s] Recovery FAULT_LATCHED -> FAULT_LATCHED [CRITICAL_DIVERGENCE_EVENT]: Critical divergence triggered SAFE_HOLD ([2026-12-23T04:16:33.796 | t=  1.74s] Divergence detected WARNING -> CRITICAL: shoulder=0.421 rad (threshold=0.320 rad)) (hold_targets: shoulder=+0.661 rad, elbow=-1.300 rad)"
+      ]
+    }
+  ]
+}

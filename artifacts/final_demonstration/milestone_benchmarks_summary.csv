@@ -1,0 +1,7 @@
+milestone,episodes,outcome,key_metric,source_json
+Milestone 8 (Recovery Evaluator),2,2/2 recovered (100.0%),"mean Hold->Normal=1.58s, RMS=0.05462 rad",artifacts/recovery_evaluation/recovery_metrics.json
+Milestone 9 (Robustness Sweep),24,16/16 critical recovered (8 warn-only),"bounds_ok=True, mislabeled=0",artifacts/robustness_evaluation/robustness_metrics.json
+Milestone 10 (Generalization),26,"26/26 expectations met, false_alarms=0","stale_frames=307, bounds_ok=True",artifacts/generalization_evaluation/generalization_metrics.json
+Milestone 11 (Sim-to-Real Readiness),8,CONDITIONAL_HIL_STAGING_ONLY (score 2.86/5.0),"risks={'CRITICAL': 1, 'HIGH': 6, 'MEDIUM': 2, 'LOW': 1}, bounds_ok=True",artifacts/sim_to_real_readiness/sim_to_real_metrics.json
+Milestone 11.5 (Safety Hardening),8,"latches=7, resets_rej/acc=3/5","overrides=0, bounds_ok=True",artifacts/safety_hardening/safety_hardening_metrics.json
+FAULT_LATCHED Reset Validation,4,4/4 criteria passed,resets_rej/acc=8/1,artifacts/reset_validation/reset_validation_metrics.json

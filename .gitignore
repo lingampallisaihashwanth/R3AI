@@ -1,0 +1,56 @@
+# Python virtual environments
+.venv/
+.venv-lerobot/
+venv/
+env/
+
+# Python caches, bytecode & packaging artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Secrets, environment files & private keys
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*credentials*.json
+*secret*
+secrets/
+
+# Simulator runtime logs & OS clutter
+MUJOCO_LOG.TXT
+/*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Unnecessary large datasets & raw sweep trace dumps
+# (Reproducible via demonstration_runner.py, lerobot_converter.py & evaluation CLIs)
+traces/
+traces_bc_agg/
+traces_eval/
+traces_live/
+lerobot_dataset/
+artifacts/robustness_evaluation/traces/
+artifacts/generalization_evaluation/traces/
+artifacts/bc/
+artifacts/bc_dagger_v2/
+*.parquet
+*.mcap
+*.mp4
+/artifacts/bc_v3/v3_a/
+/artifacts/bc_v3/v3_b_lam005/
+/artifacts/bc_v3/v3_b_lam010/
+/artifacts/bc_v3/v3_b_lam020/
+/artifacts/bc_v3/v3_conv/

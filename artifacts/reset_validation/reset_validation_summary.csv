@@ -1,0 +1,5 @@
+check_id,criterion,passed,reset_requests,reset_rejections,reset_acceptances,final_state
+rv01_reject_while_critical,1. Reject reset while divergence is CRITICAL,True,1,1,0,FAULT_LATCHED
+rv02_reject_while_stale_and_ooo,2. Reject reset while sensor data is stale / frozen / out-of-order,True,3,3,0,FAULT_LATCHED
+rv03_reject_while_pos_or_vel_unsafe,3. Reject reset while joint positions or velocities violate safety conditions,True,4,4,0,FAULT_LATCHED
+rv04_05_06_mujoco_full_reset_and_anti_override,"4-6. Accept clean reset, transition FAULT_LATCHED->NORMAL, prevent controller/BC override",True,1,0,1,NORMAL

@@ -1,0 +1,9 @@
+scenario_id,fault_mode,trigger_to_critical_s,critical_to_safe_hold_s,recovery_time_s,safe_hold_entries,recovery_completions,validation_failures,final_recovery_state,recovery_completed,stale_or_ooo_samples,peak_error_rad,max_abs_q_rad,max_abs_ctrl_rad,bounds_respected,step_mean_ms,bc_fallback_count
+sr01_clean_timing_baseline,clean_500hz_loop,,,,0,0,0,NORMAL,False,0,0.037585,1.352763,1.349176,True,0.0351,0
+sr02_comm_freeze_persistent,comm_packet_freeze,0.24,0.0,,1,0,0,SAFE_HOLD,False,168,0.405145,1.352879,1.347071,True,0.0382,0
+sr03_comm_drop_burst_recover,comm_packet_freeze,0.24,0.0,0.9,1,1,0,NORMAL,True,28,0.405145,1.354579,1.347071,True,0.0431,0
+sr04_sensor_noise_temporary,gaussian_noise_0.025rad,,,,0,0,0,NORMAL,False,0,0.061018,1.352763,1.349176,True,0.042,0
+sr05_noise_plus_out_of_order,noise_0.02rad_plus_ooo,0.16,0.0,1.28,1,1,0,NORMAL,True,26,0.218638,1.354573,1.346921,True,0.0317,0
+sr06_stale_plus_disturbance,stale_200ms_plus_48Nm_shoulder,0.08,0.0,1.78,1,1,0,NORMAL,True,60,0.450409,1.354573,1.346921,True,0.0376,0
+sr07_repeated_disturbance_recovery,disturbance_retrigger_in_validation,0.26,0.0,2.44,1,1,1,NORMAL,True,0,0.455695,1.479822,1.342521,True,0.0334,0
+sr08_bc_v3_c_comm_stall_fallback,bc_v3_c_with_200ms_stale_stall,0.08,0.0,1.36,1,1,0,NORMAL,True,60,0.340239,1.362297,1.352058,True,0.0425,1

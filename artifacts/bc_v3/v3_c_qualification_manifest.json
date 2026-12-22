@@ -1,0 +1,74 @@
+{
+  "milestone": "10G",
+  "model_name": "v3_c",
+  "architecture": "v3_residual_anchor",
+  "input_schema": [
+    "q_shoulder",
+    "q_elbow",
+    "qd_shoulder",
+    "qd_elbow",
+    "qdes_shoulder",
+    "qdes_elbow",
+    "ee_x",
+    "ee_y",
+    "ee_z",
+    "qd_des_shoulder",
+    "qd_des_elbow"
+  ],
+  "state_dim": 11,
+  "window_size": 4,
+  "flattened_input_dim": 44,
+  "action_dim": 2,
+  "parameter_count": 22530,
+  "model_config": {
+    "name": "v3_c",
+    "architecture": "v3_residual_anchor",
+    "window_size": 4,
+    "state_dim": 11,
+    "action_dim": 2,
+    "schema": [
+      "q_shoulder",
+      "q_elbow",
+      "qd_shoulder",
+      "qd_elbow",
+      "qdes_shoulder",
+      "qdes_elbow",
+      "ee_x",
+      "ee_y",
+      "ee_z",
+      "qd_des_shoulder",
+      "qd_des_elbow"
+    ],
+    "parameter_count": 22530,
+    "temporal_lambda": 0.0,
+    "learning_rate": 0.0005,
+    "batch_size": 64,
+    "orig_fraction": 0.7,
+    "seed": 42
+  },
+  "hashes_sha256": {
+    "checkpoint_pt": "bd13d2ae378f0854dfc14de13aa7d13ed22e7b8cbb0248729e8ac654920fa8fd",
+    "normalization_stats_json": "8874b7c3de0fa9317a602495f1f98892c3dc8654587d81809888c8d5798a429b",
+    "model_config_json": "73e4883542ff8e26b9b2b38049319c89ffe5bdefe32ae7b295d40edc2cb8f5c3"
+  },
+  "file_sizes_bytes": {
+    "checkpoint_pt": 94585,
+    "normalization_stats_json": 737,
+    "model_config_json": 488
+  },
+  "frozen_safety_thresholds": {
+    "joint_and_ctrl_limit_rad": 2.25,
+    "max_slew_rad": 0.25,
+    "max_input_abs_z": 4.0,
+    "max_inference_latency_ms": 5.0,
+    "warmup_duration_s": 0.06,
+    "warmup_frames": 4,
+    "warning_threshold_rad": 0.12,
+    "critical_threshold_rad": 0.32,
+    "max_observation_age_s": 0.15,
+    "recovery_default_ctrl_limit_rad": 2.25,
+    "recovery_max_hold_error_rad": 0.12,
+    "recovery_min_hold_duration_s": 0.5,
+    "recovery_required_stable_samples": 20
+  }
+}

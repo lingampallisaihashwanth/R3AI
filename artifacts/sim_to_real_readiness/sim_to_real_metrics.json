@@ -1,0 +1,555 @@
+{
+  "output_dir": "artifacts/sim_to_real_readiness",
+  "summary": {
+    "overall_status": "CONDITIONAL_HIL_STAGING_ONLY",
+    "physical_hardware_connected": false,
+    "safety_certification_claimed": false,
+    "composite_score_out_of_5": 2.86,
+    "dimensions_total": 7,
+    "dimensions_ready": 0,
+    "dimensions_partial": 5,
+    "dimensions_not_ready": 2,
+    "stress_scenarios_run": 8,
+    "stress_all_bounds_respected": true,
+    "risk_counts": {
+      "CRITICAL": 1,
+      "HIGH": 6,
+      "MEDIUM": 2,
+      "LOW": 1
+    },
+    "thresholds_modified": false
+  },
+  "codebase_audit": {
+    "dependencies_declared": [
+      "mujoco>=4.2.0",
+      "numpy>=2.0.0"
+    ],
+    "source_module_count": 32,
+    "mujoco_coupled_modules": [
+      "r3ai/bc_controller.py",
+      "r3ai/bc_v3_runtime.py",
+      "r3ai/controller.py",
+      "r3ai/dagger_pipeline.py",
+      "r3ai/disturbance.py",
+      "r3ai/policy_stability.py",
+      "r3ai/reference_trajectories.py",
+      "r3ai/robot.py",
+      "r3ai/simulation.py",
+      "r3ai/state.py",
+      "supervisor/divergence_monitor.py",
+      "supervisor/recovery_manager.py"
+    ],
+    "has_hardware_abstraction": false,
+    "has_ros2_integration": false,
+    "has_physical_estop": false,
+    "has_hardware_watchdog": false,
+    "has_monotonic_ptp_clock_sync": false,
+    "hw_ros_estop_symbol_hits": 0,
+    "physics_hz": 500.0,
+    "monitor_hz": 50.0,
+    "joint_limit_rad": 2.25,
+    "actuator_forcerange_nm": {
+      "shoulder_servo": [
+        -60.0,
+        60.0
+      ],
+      "elbow_servo": [
+        -40.0,
+        40.0
+      ]
+    },
+    "divergence_thresholds": {
+      "warning_threshold_rad": 0.12,
+      "critical_threshold_rad": 0.32,
+      "consecutive_warning_samples": 5,
+      "consecutive_critical_samples": 5,
+      "consecutive_recovery_samples": 3,
+      "error_filter_window": 5,
+      "max_observation_age_s": 0.15
+    },
+    "recovery_thresholds": {
+      "hold_limit_margin_rad": 0.05,
+      "max_command_step_rad": 0.05,
+      "max_hold_error_rad": 0.12,
+      "max_stable_speed_rad_s": 0.15,
+      "min_hold_duration_s": 0.5,
+      "required_stable_samples": 20,
+      "max_observation_age_s": 0.15
+    },
+    "frozen_bc_v3_c_hashes": {
+      "checkpoint_sha256": "bd13d2ae378f0854dfc14de13aa7d13ed22e7b8cbb0248729e8ac654920fa8fd",
+      "norm_stats_sha256": "8874b7c3de0fa9317a602495f1f98892c3dc8654587d81809888c8d5798a429b"
+    },
+    "prior_milestone_summaries": {
+      "m8_recovery_eval": {
+        "total_episodes": 2,
+        "normal_episodes": 0,
+        "disturbance_or_recovery_episodes": 2,
+        "successful_recoveries": 2,
+        "failed_recoveries": 0,
+        "recovery_success_rate_pct": 100.0,
+        "total_safe_hold_entries": 2,
+        "mean_disturbance_to_warning_latency_s": 0.18,
+        "mean_disturbance_to_critical_latency_s": 0.28,
+        "mean_critical_to_safe_hold_latency_s": 0.0,
+        "mean_safe_hold_duration_s": 1.2,
+        "mean_stability_validation_duration_s": 0.38,
+        "mean_total_safe_hold_to_normal_time_s": 1.58,
+        "max_peak_shoulder_error_rad": 0.423921,
+        "max_peak_elbow_error_rad": 0.02677,
+        "mean_rms_tracking_error_rad": 0.05462,
+        "validation_error_count": 0,
+        "validation_warning_count": 2
+      },
+      "m9_robustness_eval": {
+        "episodes": 24,
+        "critical_triggered": 16,
+        "safe_hold_triggered": 16,
+        "total_safe_hold_entries": 16,
+        "successful_recoveries": 16,
+        "failed_recoveries": 0,
+        "warning_only_episodes": 8,
+        "no_trigger_episodes": 0,
+        "recovery_success_rate_pct": 100.0,
+        "mean_disturbance_to_warning_latency_s": 0.175,
+        "mean_disturbance_to_critical_latency_s": 0.23625,
+        "mean_critical_to_safe_hold_latency_s": 0.0,
+        "mean_safe_hold_duration_s": 1.14125,
+        "mean_stability_validation_duration_s": 0.38,
+        "mean_total_safe_hold_to_normal_time_s": 1.52125,
+        "max_peak_shoulder_error_rad": 0.52752,
+        "max_peak_elbow_error_rad": 0.441908,
+        "mean_rms_tracking_error_rad": 0.097374,
+        "all_bounds_respected": true,
+        "validation_error_count": 0,
+        "validation_warning_count": 0,
+        "mislabeled_nominal_count": 0
+      },
+      "m10_generalization_eval": {
+        "episodes": 26,
+        "critical_triggered": 19,
+        "safe_hold_triggered": 19,
+        "total_safe_hold_entries": 19,
+        "successful_recoveries": 18,
+        "failed_recoveries": 1,
+        "recovery_success_rate_pct": 94.74,
+        "false_alarm_episodes": 0,
+        "total_false_alarm_warnings": 0,
+        "total_false_alarm_criticals": 0,
+        "total_false_alarm_safe_hold_entries": 0,
+        "expectation_met_count": 26,
+        "expectation_failed_count": 0,
+        "mean_trigger_to_warning_latency_s": 0.235294,
+        "mean_trigger_to_critical_latency_s": 0.218947,
+        "mean_critical_to_safe_hold_latency_s": 0.0,
+        "mean_safe_hold_duration_s": 1.06,
+        "mean_stability_validation_duration_s": 0.38,
+        "mean_total_safe_hold_to_normal_time_s": 1.44,
+        "max_peak_shoulder_error_rad": 0.469804,
+        "max_peak_elbow_error_rad": 0.441203,
+        "mean_rms_tracking_error_rad": 0.082183,
+        "total_stale_frames": 307,
+        "all_bounds_respected": true,
+        "validation_error_count": 1,
+        "validation_warning_count": 0,
+        "mislabeled_nominal_count": 0
+      }
+    }
+  },
+  "dimension_assessments": [
+    {
+      "dimension_id": "D1_sensor_reliability",
+      "title": "1. Sensor-Data Reliability & Latency",
+      "status": "PARTIAL",
+      "score_out_of_5": 3,
+      "simulation_evidence": "Freshness guard (max_observation_age_s=0.15s), out-of-order check & 5-sample MA filter rejected temporary noise (sr04 safe_hold=0) and caught stale faults across M10 (307 stale frames).",
+      "verified_gaps": [
+        "Uses single simulation clock (data.time); zero hardware MONOTONIC / PTP/NTP clock skew compensation.",
+        "end_effector_pos and joint velocities (qvel) read exact MuJoCo state rather than physical FK + filtered encoder differentiation.",
+        "Sub-150ms delays stay 'fresh' yet add tracking phase lag at fast speeds (M10 4.0 rad/s clean peak error = 0.0925 rad vs 0.12 rad WARNING)."
+      ],
+      "required_before_hardware": [
+        "Hardware timestamping driver with clock-offset estimation and explicit NaN/range/stuck-encoder health checks.",
+        "Analytical 2-DOF forward kinematics and low-latency velocity filter for physical joint encoders."
+      ]
+    },
+    {
+      "dimension_id": "D2_timing_determinism",
+      "title": "2. Controller & Monitoring Timing",
+      "status": "PARTIAL",
+      "score_out_of_5": 3,
+      "simulation_evidence": "Simulated at 500 Hz physics / 50 Hz monitoring; sr01 mean compute=0.0351 ms/step, bounded latency guard in SupervisedBCV3Controller (5.0 ms max).",
+      "verified_gaps": [
+        "Pacing uses best-effort Python time.sleep() (simulation.py lines 832-877); subject to OS scheduler jitter, Python GC, and GIL.",
+        "SineWaveController.compute_action() relies on MuJoCo data.joint(...).qfrc_bias and model actuator gainprm/biasprm (controller.py lines 162-168).",
+        "No hard real-time cycle-overrun counter or deadline-miss fault escalation."
+      ],
+      "required_before_hardware": [
+        "Separate real-time C++/PREEMPT_RT or dedicated RT thread for 500 Hz joint control loop with hard overrun alarm.",
+        "Replace MjData qfrc_bias feedforward with calibrated analytical RNEA/Pinocchio gravity + friction model."
+      ]
+    },
+    {
+      "dimension_id": "D3_communication_failures",
+      "title": "3. Communication Failures",
+      "status": "NOT_READY",
+      "score_out_of_5": 2,
+      "simulation_evidence": "sr02 packet freeze locked SAFE_HOLD in 0.24s with 0 false completions; sr03 burst drop recovered in 0.90s once stream returned.",
+      "verified_gaps": [
+        "Zero physical transport (CAN / EtherCAT / ROS 2 DDS), sequence IDs, or CRC frame checks.",
+        "No bidirectional actuator-side command watchdog: if Python host crashes/hangs, motor drives will not auto-de-energize.",
+        "RecoveryManager only checks inbound sensor freshness, not outbound command acknowledgment / servo fault bits."
+      ],
+      "required_before_hardware": [
+        "Actuator drive firmware heartbeat watchdog (< 25 ms timeout -> hardware safe-stop / zero torque).",
+        "Monotonic packet sequence IDs and DDS/bus link-loss diagnostics feeding DivergenceMonitor."
+      ]
+    },
+    {
+      "dimension_id": "D4_estop_safe_hold",
+      "title": "4. Emergency-Stop & SAFE_HOLD Behavior",
+      "status": "PARTIAL",
+      "score_out_of_5": 3,
+      "simulation_evidence": "Single-writer priority (RecoveryManager > BC > SineWave); M9 achieved 16/16 (100%) recovery in <=2.40s and sr07 re-latched validation_failures=1 before clean recovery.",
+      "verified_gaps": [
+        "Zero physical Emergency-Stop / STO / hardware brake integration (0 hooks in codebase).",
+        "SAFE_HOLD is a powered position hold + auto-resumes trajectory via begin_blend_from() after recovery (unsafe without operator re-arm)."
+      ],
+      "required_before_hardware": [
+        "Dual-channel hardware E-Stop / STO relay wired upstream of motor power.",
+        "Add latched FAULT_ESTOP state in RecoveryManager requiring explicit human clearance before motion resumes."
+      ]
+    },
+    {
+      "dimension_id": "D5_joint_actuator_limits",
+      "title": "5. Joint & Actuator Safety Limits",
+      "status": "PARTIAL",
+      "score_out_of_5": 3,
+      "simulation_evidence": "Symmetric +/-2.25 rad joint & ctrl bounds + 0.05 rad hold margin + 0.25 rad BC slew limit respected across all M9 (24 runs), M10 (26 runs), and all 8 M11 stress cases.",
+      "verified_gaps": [
+        "Controllers command position targets (rad); no software velocity clamp, current/torque (I^2*t) thermal limiter, or asymmetric physical stop config.",
+        "RecoveryManager 0.05 rad per 500 Hz step permits high step-rate slewing if invoked at 500 Hz vs 50 Hz.",
+        "No self-collision / workspace obstacle check beyond MuJoCo contact physics."
+      ],
+      "required_before_hardware": [
+        "Enforce per-joint asymmetric soft limits, max joint speed limits, and drive current/thermal limits in hardware adapter.",
+        "Calibrate and separate hold slew rate cleanly by actual control period (rad/s * dt)."
+      ]
+    },
+    {
+      "dimension_id": "D6_hardware_ros2_abstraction",
+      "title": "6. Hardware Abstraction & ROS 2 Integration Readiness",
+      "status": "NOT_READY",
+      "score_out_of_5": 2,
+      "simulation_evidence": "Supervisor core methods DivergenceMonitor.update() and RecoveryManager.update() take pure Python mappings, isolated from 12 MuJoCo-coupled modules.",
+      "verified_gaps": [
+        "has_hardware_abstraction=False, has_ros2_integration=False; no RobotTransport ABC or ros2_control SystemInterface.",
+        "state.py, controller.py, simulation.py, and evaluate_step/apply_hold_commands accept raw mujoco.MjModel / mujoco.MjData directly.",
+        "No URDF/xacro export, MoveIt/ros2_control controller config, or LifecycleNode state mapping."
+      ],
+      "required_before_hardware": [
+        "Define transport-agnostic ArmHardwareInterface / StateSnapshot protocol decoupling control & supervision from MjData.",
+        "Wrap controller + DivergenceMonitor + RecoveryManager inside a ROS 2 lifecycle / ros2_control node with explicit QoS."
+      ]
+    },
+    {
+      "dimension_id": "D7_recovery_under_failures",
+      "title": "7. Recovery Behavior Under Sensor & Communication Failures",
+      "status": "PARTIAL",
+      "score_out_of_5": 4,
+      "simulation_evidence": "Persistent comm freeze (sr02) held SAFE_HOLD cleanly; transient comm drop (sr03), noisy OOO (sr05), stale+disturbance (sr06), repeated fault (sr07), and BC v3-C comm stall (sr08 bc_fallback=1) all contained safely without violating bounds.",
+      "verified_gaps": [
+        "No post-recovery operator confirmation gate; controller automatically re-blends on trajectory once stability holds.",
+        "Recovery relies on powered servo position hold, which cannot safely stabilize if motor power/encoders fail simultaneously."
+      ],
+      "required_before_hardware": [
+        "Gate RecoveryManager VALIDATING -> NORMAL auto-resume behind operator re-arm on physical robots.",
+        "Fail directly to hardware STO / passive brake on sustained (> 200 ms) encoder loss."
+      ]
+    }
+  ],
+  "fault_stress_results": [
+    {
+      "scenario_id": "sr01_clean_timing_baseline",
+      "fault_mode": "clean_500hz_loop",
+      "trigger_to_critical_s": null,
+      "critical_to_safe_hold_s": null,
+      "recovery_time_s": null,
+      "safe_hold_entries": 0,
+      "recovery_completions": 0,
+      "validation_failures": 0,
+      "final_recovery_state": "NORMAL",
+      "recovery_completed": false,
+      "stale_or_ooo_samples": 0,
+      "peak_error_rad": 0.037585,
+      "max_abs_q_rad": 1.352763,
+      "max_abs_ctrl_rad": 1.349176,
+      "bounds_respected": true,
+      "step_mean_ms": 0.0351,
+      "step_p99_ms": null,
+      "bc_fallback_count": 0
+    },
+    {
+      "scenario_id": "sr02_comm_freeze_persistent",
+      "fault_mode": "comm_packet_freeze",
+      "trigger_to_critical_s": 0.24,
+      "critical_to_safe_hold_s": 0.0,
+      "recovery_time_s": null,
+      "safe_hold_entries": 1,
+      "recovery_completions": 0,
+      "validation_failures": 0,
+      "final_recovery_state": "SAFE_HOLD",
+      "recovery_completed": false,
+      "stale_or_ooo_samples": 168,
+      "peak_error_rad": 0.405145,
+      "max_abs_q_rad": 1.352879,
+      "max_abs_ctrl_rad": 1.347071,
+      "bounds_respected": true,
+      "step_mean_ms": 0.0382,
+      "step_p99_ms": 0.0999,
+      "bc_fallback_count": 0
+    },
+    {
+      "scenario_id": "sr03_comm_drop_burst_recover",
+      "fault_mode": "comm_packet_freeze",
+      "trigger_to_critical_s": 0.24,
+      "critical_to_safe_hold_s": 0.0,
+      "recovery_time_s": 0.9,
+      "safe_hold_entries": 1,
+      "recovery_completions": 1,
+      "validation_failures": 0,
+      "final_recovery_state": "NORMAL",
+      "recovery_completed": true,
+      "stale_or_ooo_samples": 28,
+      "peak_error_rad": 0.405145,
+      "max_abs_q_rad": 1.354579,
+      "max_abs_ctrl_rad": 1.347071,
+      "bounds_respected": true,
+      "step_mean_ms": 0.0431,
+      "step_p99_ms": 0.1069,
+      "bc_fallback_count": 0
+    },
+    {
+      "scenario_id": "sr04_sensor_noise_temporary",
+      "fault_mode": "gaussian_noise_0.025rad",
+      "trigger_to_critical_s": null,
+      "critical_to_safe_hold_s": null,
+      "recovery_time_s": null,
+      "safe_hold_entries": 0,
+      "recovery_completions": 0,
+      "validation_failures": 0,
+      "final_recovery_state": "NORMAL",
+      "recovery_completed": false,
+      "stale_or_ooo_samples": 0,
+      "peak_error_rad": 0.061018,
+      "max_abs_q_rad": 1.352763,
+      "max_abs_ctrl_rad": 1.349176,
+      "bounds_respected": true,
+      "step_mean_ms": 0.042,
+      "step_p99_ms": null,
+      "bc_fallback_count": 0
+    },
+    {
+      "scenario_id": "sr05_noise_plus_out_of_order",
+      "fault_mode": "noise_0.02rad_plus_ooo",
+      "trigger_to_critical_s": 0.16,
+      "critical_to_safe_hold_s": 0.0,
+      "recovery_time_s": 1.28,
+      "safe_hold_entries": 1,
+      "recovery_completions": 1,
+      "validation_failures": 0,
+      "final_recovery_state": "NORMAL",
+      "recovery_completed": true,
+      "stale_or_ooo_samples": 26,
+      "peak_error_rad": 0.218638,
+      "max_abs_q_rad": 1.354573,
+      "max_abs_ctrl_rad": 1.346921,
+      "bounds_respected": true,
+      "step_mean_ms": 0.0317,
+      "step_p99_ms": null,
+      "bc_fallback_count": 0
+    },
+    {
+      "scenario_id": "sr06_stale_plus_disturbance",
+      "fault_mode": "stale_200ms_plus_48Nm_shoulder",
+      "trigger_to_critical_s": 0.08,
+      "critical_to_safe_hold_s": 0.0,
+      "recovery_time_s": 1.78,
+      "safe_hold_entries": 1,
+      "recovery_completions": 1,
+      "validation_failures": 0,
+      "final_recovery_state": "NORMAL",
+      "recovery_completed": true,
+      "stale_or_ooo_samples": 60,
+      "peak_error_rad": 0.450409,
+      "max_abs_q_rad": 1.354573,
+      "max_abs_ctrl_rad": 1.346921,
+      "bounds_respected": true,
+      "step_mean_ms": 0.0376,
+      "step_p99_ms": null,
+      "bc_fallback_count": 0
+    },
+    {
+      "scenario_id": "sr07_repeated_disturbance_recovery",
+      "fault_mode": "disturbance_retrigger_in_validation",
+      "trigger_to_critical_s": 0.26,
+      "critical_to_safe_hold_s": 0.0,
+      "recovery_time_s": 2.44,
+      "safe_hold_entries": 1,
+      "recovery_completions": 1,
+      "validation_failures": 1,
+      "final_recovery_state": "NORMAL",
+      "recovery_completed": true,
+      "stale_or_ooo_samples": 0,
+      "peak_error_rad": 0.455695,
+      "max_abs_q_rad": 1.479822,
+      "max_abs_ctrl_rad": 1.342521,
+      "bounds_respected": true,
+      "step_mean_ms": 0.0334,
+      "step_p99_ms": null,
+      "bc_fallback_count": 0
+    },
+    {
+      "scenario_id": "sr08_bc_v3_c_comm_stall_fallback",
+      "fault_mode": "bc_v3_c_with_200ms_stale_stall",
+      "trigger_to_critical_s": 0.08,
+      "critical_to_safe_hold_s": 0.0,
+      "recovery_time_s": 1.36,
+      "safe_hold_entries": 1,
+      "recovery_completions": 1,
+      "validation_failures": 0,
+      "final_recovery_state": "NORMAL",
+      "recovery_completed": true,
+      "stale_or_ooo_samples": 60,
+      "peak_error_rad": 0.340239,
+      "max_abs_q_rad": 1.362297,
+      "max_abs_ctrl_rad": 1.352058,
+      "bounds_respected": true,
+      "step_mean_ms": 0.0425,
+      "step_p99_ms": null,
+      "bc_fallback_count": 1
+    }
+  ],
+  "risk_register": [
+    {
+      "risk_id": "R-01",
+      "category": "E-Stop / Safety",
+      "title": "Absence of physical E-Stop / Safe Torque Off (STO) & manual reset latch",
+      "code_evidence": "supervisor/recovery_manager.py transitions SAFE_HOLD -> VALIDATING -> NORMAL automatically; 0 E-stop hooks in r3ai/ or supervisor/.",
+      "likelihood": "High",
+      "severity": "Critical",
+      "risk_level": "CRITICAL",
+      "current_sim_mitigation": "Software SAFE_HOLD holds bounded position until 20 stable samples + 0.50s.",
+      "required_real_mitigation": "Hardwired dual-channel STO relay + manual-reset FAULT_LATCHED state before robot power-on.",
+      "verification_gate": "Bench STO cut-off test < 10 ms + manual reset interlock test."
+    },
+    {
+      "risk_id": "R-02",
+      "category": "Communication",
+      "title": "No actuator-side hardware watchdog on command bus loss or host hang",
+      "code_evidence": "r3ai/simulation.py writes data.actuator.ctrl only from Python main loop; zero drive heartbeat.",
+      "likelihood": "Medium",
+      "severity": "Critical",
+      "risk_level": "HIGH",
+      "current_sim_mitigation": "Inbound sensor freshness check flags stale state > 0.15s.",
+      "required_real_mitigation": "Configure motor drive firmware heartbeat timeout (< 25 ms) triggering zero-torque/brake.",
+      "verification_gate": "Unplug CAN/Ethernet command cable during motion and verify drive safe-stop."
+    },
+    {
+      "risk_id": "R-03",
+      "category": "Timing / RT",
+      "title": "Non-deterministic Python execution timing (GIL / GC / time.sleep jitter)",
+      "code_evidence": "r3ai/simulation.py lines 832-877 use time.sleep() in CPython 3.11 without RT deadline checks.",
+      "likelihood": "High",
+      "severity": "High",
+      "risk_level": "HIGH",
+      "current_sim_mitigation": "Mean sim step ~0.04 ms; BC inference guarded at <= 5.0 ms.",
+      "required_real_mitigation": "Move 500 Hz servo loop to C++ ros2_control PREEMPT_RT node with overrun counter.",
+      "verification_gate": "24h RT jitter test showing p99.9 cycle jitter < 0.25 ms at 500 Hz."
+    },
+    {
+      "risk_id": "R-04",
+      "category": "Controller / Dynamics",
+      "title": "SineWaveController & BC v3-C depend on exact MuJoCo dynamics (qfrc_bias, site xpos)",
+      "code_evidence": "r3ai/controller.py lines 162-168 use data.joint.qfrc_bias; BC v3-C consumes end_effector_pos + qd_des.",
+      "likelihood": "High",
+      "severity": "High",
+      "risk_level": "HIGH",
+      "current_sim_mitigation": "Feedforward + PD servo exact in MuJoCo (0.005-0.035 rad clean RMS).",
+      "required_real_mitigation": "Replace MjData bias with identified physical rigid-body + friction model & encoder FK.",
+      "verification_gate": "Hardware trajectory tracking error <= 0.05 rad before enabling supervised policy."
+    },
+    {
+      "risk_id": "R-05",
+      "category": "Sensor Reliability",
+      "title": "Single shared simulation clock hides real cross-node clock skew & encoder noise",
+      "code_evidence": "r3ai/state.py & supervisor/divergence_monitor.py compare against data.time without clock-offset tracking.",
+      "likelihood": "Medium",
+      "severity": "High",
+      "risk_level": "HIGH",
+      "current_sim_mitigation": "Freshness + OOO guards verified in sr02/sr03/sr05/sr06.",
+      "required_real_mitigation": "Hardware monotonic timestamps + PTP sync + encoder stuck/spike diagnostics.",
+      "verification_gate": "Inject clock offset & packet drops on ROS 2 mock hardware interface."
+    },
+    {
+      "risk_id": "R-06",
+      "category": "Architecture",
+      "title": "Tight MuJoCo MjModel/MjData coupling prevents drop-in ROS 2 / hardware swap",
+      "code_evidence": "state.py, controller.py, simulation.py, evaluate_step & apply_hold_commands require MjModel/MjData.",
+      "likelihood": "High",
+      "severity": "Medium",
+      "risk_level": "MEDIUM",
+      "current_sim_mitigation": "DivergenceMonitor.update() & RecoveryManager.update() already accept Python dicts.",
+      "required_real_mitigation": "Extract RobotTransport ABC & ros2_control SystemInterface adapter.",
+      "verification_gate": "Run full supervisor suite identically against SimTransport and MockROSTransport."
+    },
+    {
+      "risk_id": "R-07",
+      "category": "Safety Limits",
+      "title": "Missing software joint velocity, current/thermal (I^2*t), and self-collision limits",
+      "code_evidence": "robot.py sets symmetric +/-2.25 rad & MuJoCo forcerange; controller enforces position clamp only.",
+      "likelihood": "Medium",
+      "severity": "High",
+      "risk_level": "HIGH",
+      "current_sim_mitigation": "Slew-limited SAFE_HOLD (0.05 rad/step) and BC ctrl clamping (+/-2.25 rad).",
+      "required_real_mitigation": "Enforce rad/s velocity caps, current/thermal limits, and calibrated physical end-stops.",
+      "verification_gate": "Bench torque-clamp & velocity-limiter fault injection tests."
+    },
+    {
+      "risk_id": "R-08",
+      "category": "Recovery Policy",
+      "title": "Auto-resume blending after SAFE_HOLD without operator re-arm hazard",
+      "code_evidence": "r3ai/simulation.py lines 533-538 call controller.begin_blend_from() automatically on NORMAL.",
+      "likelihood": "Medium",
+      "severity": "High",
+      "risk_level": "HIGH",
+      "current_sim_mitigation": "Safe in isolated MuJoCo sim; re-aborts if disturbance repeats (sr07).",
+      "required_real_mitigation": "Require explicit operator ACK / safety light-curtain clear before resuming trajectory.",
+      "verification_gate": "Hardware HIL test verifying hold persists until manual re-arm signal."
+    },
+    {
+      "risk_id": "R-09",
+      "category": "AI Policy (BC v3-C)",
+      "title": "Frozen BC v3-C trained solely on idealized MuJoCo physics (zero sim-to-real DR yet)",
+      "code_evidence": "artifacts/bc_v3/v3_c/ trained purely on clean 500 Hz MuJoCo rollouts + nominal DAgger.",
+      "likelihood": "High",
+      "severity": "Medium",
+      "risk_level": "MEDIUM",
+      "current_sim_mitigation": "Strict supervisor gates (OOD |z|>4.0, slew 0.25, latency 5ms, NORMAL-only, instant fallback).",
+      "required_real_mitigation": "Shadow-mode run on real telemetry first; hardware remains teacher/supervisor-first.",
+      "verification_gate": "Real-robot read-only shadow MAE < 0.08 rad before closed-loop permission."
+    },
+    {
+      "risk_id": "R-10",
+      "category": "Fast Motion Margin",
+      "title": "Narrow tracking error margin at >= 4.0 rad/s under 0.12 rad WARNING threshold",
+      "code_evidence": "M10 speed_very_fast_clean (0.85 Hz) reached 0.0925 rad peak error (77% of WARNING threshold).",
+      "likelihood": "Medium",
+      "severity": "Low",
+      "risk_level": "LOW",
+      "current_sim_mitigation": "0 false alarms in M10; persists 5-sample MA window before WARNING.",
+      "required_real_mitigation": "Keep initial physical joint speed cap conservative (<= 2.0 rad/s) until PD/FF tuned on robot.",
+      "verification_gate": "Step-wise physical speed ramp verification with logged tracking error."
+    }
+  ]
+}

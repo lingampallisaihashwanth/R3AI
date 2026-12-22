@@ -1,0 +1,26 @@
+{
+  "name": "v3_c",
+  "architecture": "v3_residual_anchor",
+  "window_size": 4,
+  "state_dim": 11,
+  "action_dim": 2,
+  "schema": [
+    "q_shoulder",
+    "q_elbow",
+    "qd_shoulder",
+    "qd_elbow",
+    "qdes_shoulder",
+    "qdes_elbow",
+    "ee_x",
+    "ee_y",
+    "ee_z",
+    "qd_des_shoulder",
+    "qd_des_elbow"
+  ],
+  "parameter_count": 22530,
+  "temporal_lambda": 0.0,
+  "learning_rate": 0.0005,
+  "batch_size": 64,
+  "orig_fraction": 0.7,
+  "seed": 42
+}

@@ -1,0 +1,9 @@
+scenario_id,latch_critical_faults,max_critical_before_latch,safe_hold_entries,fault_latch_entries,first_latch_time_s,reset_requests,reset_rejections,reset_acceptances,recovery_completions,final_state,stale_or_ooo_samples,peak_error_rad,bounds_respected,controller_writes_while_holding,bc_writes_while_holding,recovery_writes_while_latched
+sh01_auto_recovery_baseline,False,,1,0,,0,0,0,1,NORMAL,0,0.455725,True,0,0,0
+sh02_latched_blocks_auto_recovery,True,,1,1,1.26,0,0,0,0,FAULT_LATCHED,0,0.455725,True,0,0,2120
+sh03_explicit_reset_after_stabilization,True,,1,1,1.26,1,0,1,1,NORMAL,0,0.455725,True,0,0,1370
+sh04_reset_rejected_while_critical,True,,1,1,1.26,2,1,1,1,NORMAL,0,0.45583,True,0,0,1670
+sh05_comm_freeze_stale_reset_rejected,True,,1,1,1.44,2,1,1,1,NORMAL,73,0.381332,True,0,0,1280
+sh06_stale_ooo_delay_latch_and_reset,True,,1,1,1.3,2,1,1,1,NORMAL,62,0.327557,True,0,0,1450
+sh07_repeated_fault_escalates_to_latch,False,2,1,1,1.32,1,0,1,1,NORMAL,0,0.481664,True,0,0,2440
+sh08_normal_and_bc_v3_cannot_override_latch,True,,1,1,1.48,0,0,0,0,FAULT_LATCHED,0,0.44688,True,0,0,1660

@@ -1,0 +1,160 @@
+{
+  "verification": {
+    "schema": [
+      "q_shoulder",
+      "q_elbow",
+      "qd_shoulder",
+      "qd_elbow",
+      "qdes_shoulder",
+      "qdes_elbow",
+      "ee_x",
+      "ee_y",
+      "ee_z",
+      "qd_des_shoulder",
+      "qd_des_elbow"
+    ],
+    "orig": {
+      "dir": "traces",
+      "episodes": 45,
+      "frames": 10159,
+      "max_qdes_reconstruction_err_rad": 0.0,
+      "max_sine_wave_controller_parity_err": 0.0
+    },
+    "agg": {
+      "dir": "traces_bc_agg",
+      "episodes": 40,
+      "frames": 1424,
+      "max_qdes_reconstruction_err_rad": 5.952429926736613e-08,
+      "max_sine_wave_controller_parity_err": 0.0
+    },
+    "eval": {
+      "dir": "traces_eval",
+      "episodes": 8,
+      "frames": 1908,
+      "max_qdes_reconstruction_err_rad": 0.0,
+      "max_sine_wave_controller_parity_err": 0.0
+    }
+  },
+  "models": [
+    {
+      "name": "v3_a",
+      "checkpoint_path": "artifacts\\bc_v3\\v3_a\\checkpoint.pt",
+      "best_epoch": 51,
+      "epochs_ran": 69,
+      "early_stopped": true,
+      "parameter_count": 22530,
+      "best_metrics": {
+        "epoch": 51,
+        "train_loss": 2.9922946735546596e-05,
+        "val_score": 0.00024276896583614872,
+        "val_mse_orig": 0.00015050066576804966,
+        "val_mse_agg": 0.0004580616659950465,
+        "val_mae_orig_rad": 0.006943411193788052,
+        "val_mae_agg_rad": 0.011996645480394363,
+        "val_rmse_orig_rad": 0.010067591443657875,
+        "val_rmse_agg_rad": 0.01757349632680416,
+        "val_temporal_mse": 0.0
+      }
+    },
+    {
+      "name": "v3_b_lam005",
+      "checkpoint_path": "artifacts\\bc_v3\\v3_b_lam005\\checkpoint.pt",
+      "best_epoch": 151,
+      "epochs_ran": 160,
+      "early_stopped": false,
+      "parameter_count": 22530,
+      "best_metrics": {
+        "epoch": 151,
+        "train_loss": 2.0375037246965787e-05,
+        "val_score": 0.0001454221062886063,
+        "val_mse_orig": 7.114955224096775e-05,
+        "val_mse_agg": 0.00032448084675706923,
+        "val_mae_orig_rad": 0.00451497221365571,
+        "val_mae_agg_rad": 0.010129604488611221,
+        "val_rmse_orig_rad": 0.006749380845576525,
+        "val_rmse_agg_rad": 0.014671056531369686,
+        "val_temporal_mse": 2.69528107764927e-05
+      }
+    },
+    {
+      "name": "v3_b_lam010",
+      "checkpoint_path": "artifacts\\bc_v3\\v3_b_lam010\\checkpoint.pt",
+      "best_epoch": 105,
+      "epochs_ran": 123,
+      "early_stopped": true,
+      "parameter_count": 22530,
+      "best_metrics": {
+        "epoch": 105,
+        "train_loss": 1.9589557327652004e-05,
+        "val_score": 0.00017692691399133766,
+        "val_mse_orig": 9.677946945885196e-05,
+        "val_mse_agg": 0.00036680474295280874,
+        "val_mae_orig_rad": 0.005158746149390936,
+        "val_mae_agg_rad": 0.01114135142415762,
+        "val_rmse_orig_rad": 0.0077825007028877735,
+        "val_rmse_agg_rad": 0.015666522085666656,
+        "val_temporal_mse": 2.9042163760095722e-05
+      }
+    },
+    {
+      "name": "v3_b_lam020",
+      "checkpoint_path": "artifacts\\bc_v3\\v3_b_lam020\\checkpoint.pt",
+      "best_epoch": 145,
+      "epochs_ran": 160,
+      "early_stopped": false,
+      "parameter_count": 22530,
+      "best_metrics": {
+        "epoch": 145,
+        "train_loss": 2.0742511827372344e-05,
+        "val_score": 0.0001584787889441941,
+        "val_mse_orig": 7.22693293937482e-05,
+        "val_mse_agg": 0.0003491253301035613,
+        "val_mae_orig_rad": 0.0044315652921795845,
+        "val_mae_agg_rad": 0.010425323620438576,
+        "val_rmse_orig_rad": 0.006768648978322744,
+        "val_rmse_agg_rad": 0.015278387814760208,
+        "val_temporal_mse": 2.8769370919690123e-05
+      }
+    },
+    {
+      "name": "v3_c",
+      "checkpoint_path": "artifacts\\bc_v3\\v3_c\\checkpoint.pt",
+      "best_epoch": 103,
+      "epochs_ran": 121,
+      "early_stopped": true,
+      "parameter_count": 22530,
+      "best_metrics": {
+        "epoch": 103,
+        "train_loss": 1.5288834494644672e-06,
+        "val_score": 7.950753024488222e-06,
+        "val_mse_orig": 5.386753400671296e-06,
+        "val_mse_agg": 1.3933418813394383e-05,
+        "val_mae_orig_rad": 0.0013375311391428113,
+        "val_mae_agg_rad": 0.00207866751588881,
+        "val_rmse_orig_rad": 0.001848364481702447,
+        "val_rmse_agg_rad": 0.0029268250800669193,
+        "val_temporal_mse": 0.0
+      }
+    },
+    {
+      "name": "v3_conv",
+      "checkpoint_path": "artifacts\\bc_v3\\v3_conv\\checkpoint.pt",
+      "best_epoch": 140,
+      "epochs_ran": 158,
+      "early_stopped": true,
+      "parameter_count": 13682,
+      "best_metrics": {
+        "epoch": 140,
+        "train_loss": 3.470650376826821e-05,
+        "val_score": 0.00013644782011397184,
+        "val_mse_orig": 9.586777014192194e-05,
+        "val_mse_agg": 0.00023113460338208824,
+        "val_mae_orig_rad": 0.004606598988175392,
+        "val_mae_agg_rad": 0.00854113232344389,
+        "val_rmse_orig_rad": 0.007636810652911663,
+        "val_rmse_agg_rad": 0.012305802665650845,
+        "val_temporal_mse": 0.0
+      }
+    }
+  ]
+}

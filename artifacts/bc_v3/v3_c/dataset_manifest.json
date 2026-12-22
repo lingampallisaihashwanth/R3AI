@@ -1,0 +1,49 @@
+{
+  "verification": {
+    "schema": [
+      "q_shoulder",
+      "q_elbow",
+      "qd_shoulder",
+      "qd_elbow",
+      "qdes_shoulder",
+      "qdes_elbow",
+      "ee_x",
+      "ee_y",
+      "ee_z",
+      "qd_des_shoulder",
+      "qd_des_elbow"
+    ],
+    "orig": {
+      "dir": "traces",
+      "episodes": 45,
+      "frames": 10159,
+      "max_qdes_reconstruction_err_rad": 0.0,
+      "max_sine_wave_controller_parity_err": 0.0
+    },
+    "agg": {
+      "dir": "traces_bc_agg",
+      "episodes": 40,
+      "frames": 1424,
+      "max_qdes_reconstruction_err_rad": 5.952429926736613e-08,
+      "max_sine_wave_controller_parity_err": 0.0
+    },
+    "eval": {
+      "dir": "traces_eval",
+      "episodes": 8,
+      "frames": 1908,
+      "max_qdes_reconstruction_err_rad": 0.0,
+      "max_sine_wave_controller_parity_err": 0.0
+    }
+  },
+  "eval_excluded": true,
+  "splits": {
+    "orig_train_episodes": 35,
+    "orig_val_episodes": 10,
+    "agg_train_episodes": 31,
+    "agg_val_episodes": 9,
+    "orig_train_frames": 7874,
+    "orig_val_frames": 2285,
+    "agg_train_frames": 1021,
+    "agg_val_frames": 403
+  }
+}
